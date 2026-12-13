@@ -33,11 +33,8 @@ async function syncPayment(o) {
 // When the delivery boy reaches the customer, a 6-digit code is e-mailed to the customer only. The customer types it in the app;
 // only then can the delivery boy confirm the delivery. The code is stored hashed and is never sent to the delivery boy or owner.
 const CODE_MAX_TRIES = 4, CODE_MAX_RESENDS = 3, CODE_MINUTES = 30;
-const nodemailer = require('nodemailer');
-const SMTP_PORT = Number(process.env.SMTP_PORT) || 465;
-const mailer = process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS ? nodemailer.createTransport({ host: process.env.SMTP_HOST, port: SMTP_PORT, secure: SMTP_PORT === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10000 }) : null;
-if (mailer) mailer.verify().then(() => console.log('Email is ready: delivery codes will be e-mailed.'), e => console.error('Email setup problem (delivery and payment codes will NOT reach customers):', e.message));
-else console.log('Email is not set up (no SMTP_* in .env): codes cannot be sent. Run "npm run test-email" after setting it up.');
+const mailer = null;
+console.log('Email system: Resend API');
 const codeHash = (orderId, code) => crypto.createHmac('sha256', secret).update(orderId + ':' + code).digest('hex');
 const codePending = o => !!o.deliveryCodeHash && !o.deliveryCodeVerified;
 async function issueDeliveryCode(o) {
