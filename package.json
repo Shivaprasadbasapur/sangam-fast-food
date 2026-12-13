@@ -1,0 +1,24 @@
+{
+  "name": "sangam-smartbite",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node server.js --seed",
+    "test-email": "node test-email.js",
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.4.7",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}
